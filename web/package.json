@@ -1,0 +1,14 @@
+{
+  "name": "wificonnector-web",
+  "version": "1.0.0",
+  "description": "Web tool to generate WeChat Mini Program QR code for WiFi sharing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0"
+  }
+}

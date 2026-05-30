@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiFi 小程序码生成工具</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 40px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .header h1 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .header p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 14px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .form-group input {
+    width: 100%;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 15px;
+    padding: 0 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: rgba(100, 180, 255, 0.6);
+    box-shadow: 0 0 0 3px rgba(100, 180, 255, 0.1);
+  }
+
+  .form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .byte-counter {
+    text-align: right;
+    font-size: 12px;
+    margin-top: 4px;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.2s;
+  }
+
+  .byte-counter.warn {
+    color: #ff6b6b;
+  }
+
+  .btn {
+    width: 100%;
+    height: 50px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #4a90d9, #357abd);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+    margin-top: 8px;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(74, 144, 217, 0.35);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .result {
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  .qrcode-img {
+    max-width: 260px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    display: none;
+  }
+
+  .qrcode-img.visible {
+    display: inline;
+  }
+
+  .download-btn {
+    display: none;
+    margin-top: 16px;
+    padding: 10px 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .download-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .download-btn.visible {
+    display: inline-block;
+  }
+
+  .error-msg {
+    display: none;
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 107, 107, 0.15);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    color: #ff6b6b;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .error-msg.visible {
+    display: block;
+  }
+
+  .spinner {
+    display: none;
+    margin: 24px auto 0;
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    border-top-color: #4a90d9;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .spinner.visible {
+    display: block;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .preview-text {
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <h1>WiFi 小程序码生成</h1>
+      <p>填入 WiFi 信息，生成小程序码，扫码即可连接</p>
+    </div>
+
+    <div class="form-group">
+      <label>WiFi 名称 (SSID) *</label>
+      <input id="ssid" type="text" placeholder="请输入 WiFi 名称" maxlength="50" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label>WiFi 密码 *</label>
+      <input id="password" type="text" placeholder="请输入 WiFi 密码" maxlength="50" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label>设备 MAC (BSSID，选填)</label>
+      <input id="bssid" type="text" placeholder="如：00:11:22:33:44:55" maxlength="20" autocomplete="off">
+    </div>
+
+    <div class="byte-counter" id="byteCounter">path 字节数：27</div>
+
+    <button class="btn" id="generateBtn" onclick="generate()">生成小程序码</button>
+
+    <div class="spinner" id="spinner"></div>
+
+    <div class="result">
+      <img class="qrcode-img" id="qrcodeImg" alt="小程序码">
+      <button class="download-btn" id="downloadBtn" onclick="download()">下载图片</button>
+      <p class="preview-text">用微信扫描小程序码即可连接 WiFi</p>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+</div>
+
+<script>
+const BASE_PATH = 'pages/connect/connect';
+const $ssid = document.getElementById('ssid');
+const $password = document.getElementById('password');
+const $bssid = document.getElementById('bssid');
+const $counter = document.getElementById('byteCounter');
+const $btn = document.getElementById('generateBtn');
+const $spinner = document.getElementById('spinner');
+const $img = document.getElementById('qrcodeImg');
+const $download = document.getElementById('downloadBtn');
+const $error = document.getElementById('errorMsg');
+
+let qrcodeUrl = null;
+
+function calcPathBytes() {
+  let p = `${BASE_PATH}?ssid=${encodeURIComponent($ssid.value)}&password=${encodeURIComponent($password.value)}`;
+  if ($bssid.value) p += `&bssid=${encodeURIComponent($bssid.value)}`;
+  return new TextEncoder().encode(p).length;
+}
+
+function updateCounter() {
+  const bytes = calcPathBytes();
+  $counter.textContent = `path 字节数：${bytes}`;
+  $counter.classList.toggle('warn', bytes > 128);
+}
+
+[$ssid, $password, $bssid].forEach(el => el.addEventListener('input', updateCounter));
+updateCounter();
+
+async function generate() {
+  const ssid = $ssid.value.trim();
+  const password = $password.value.trim();
+  const bssid = $bssid.value.trim();
+
+  if (!ssid || !password) {
+    showError('请填写 WiFi 名称和密码');
+    return;
+  }
+
+  if (calcPathBytes() > 128) {
+    showError('WiFi 名称或密码过长，超出微信小程序码 path 限制 (128 字节)，请缩短');
+    return;
+  }
+
+  $error.classList.remove('visible');
+  $img.classList.remove('visible');
+  $download.classList.remove('visible');
+  $spinner.classList.add('visible');
+  $btn.disabled = true;
+  qrcodeUrl = null;
+
+  try {
+    const res = await fetch('/api/generate-qrcode', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ssid, password, bssid: bssid || undefined }),
+    });
+
+    if (!res.ok) {
+      const data = await res.json();
+      throw new Error(data.error || `请求失败 (${res.status})`);
+    }
+
+    const blob = await res.blob();
+    if (qrcodeUrl) URL.revokeObjectURL(qrcodeUrl);
+    qrcodeUrl = URL.createObjectURL(blob);
+    $img.src = qrcodeUrl;
+    $img.classList.add('visible');
+    $download.classList.add('visible');
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    $spinner.classList.remove('visible');
+    $btn.disabled = false;
+  }
+}
+
+function download() {
+  if (!qrcodeUrl) return;
+  const ssid = $ssid.value.trim() || 'wifi';
+  const a = document.createElement('a');
+  a.href = qrcodeUrl;
+  a.download = `${ssid}_小程序码.jpg`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function showError(msg) {
+  $error.textContent = msg;
+  $error.classList.add('visible');
+}
+</script>
+</body>
+</html>

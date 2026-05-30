@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  wificonnector:
+    build: .
+    container_name: wifi-qrcode
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - WX_APPID=${WX_APPID}
+      - WX_SECRET=${WX_SECRET}
+      - PORT=3000

@@ -1,7 +1,9 @@
 <view class="page-container">
-  <image src="/images/bg1.jpg" mode="aspectFill" class="background-image"></image>
-  <view class="success-content">
-    <image src="/icons/succeed.png" class="success-icon" mode="widthFix" />
-    <text>连接成功</text>
-  </view>
+    <view class="success-card enter-fade" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
+        <view class="check-ring">
+            <text class="check">✓</text>
+        </view>
+        <text class="title" style="color: {{c.textPrimary}};">连接成功</text>
+        <text class="ssid" style="color: {{c.textSecondary}};">{{ssid}}</text>
+    </view>
 </view>

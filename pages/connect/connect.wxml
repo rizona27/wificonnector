@@ -1,25 +1,45 @@
 <view class="page-container">
-    <image src="/images/bg1.jpg" mode="aspectFill" class="background-image"></image>
-
-    <view class="custom-nav-bar" style="height: {{navBarHeight}}px;">
-        <text class="nav-bar-title" style="top: {{navBarTitleTop}}px;">Wifi随心享</text>
+    <view class="bg-lines">
+        <view class="line l1"></view>
+        <view class="line l2"></view>
+        <view class="line l3"></view>
+        <view class="line l4"></view>
+        <view class="line l5"></view>
     </view>
 
-    <view class="content-wrapper" style="padding-top: {{navBarHeight}}px;">
-        <view class="button-and-text-container">
-            <view class="ui-element ssid-container">
-                <view class="ssid-text-wrapper">
-                    <text style="font-style: italic; color: #ffffff;">SSID：{{ssid}}</text>
-                </view>
-            </view>
-            <button bindtap="connectWifi" class="ui-element {{isConnecting ? 'connecting' : ''}}">
-                <text wx:if="{{!isConnecting}}">{{buttonText}}</text>
-                <text wx:else>
-                    <text class="loading-dot">.</text>
-                    <text class="loading-dot">.</text>
-                    <text class="loading-dot">.</text>
-                </text>
-            </button>
+    <view class="custom-nav-bar" style="height: {{navBarHeight}}px;">
+        <text class="nav-bar-title" style="top: {{navBarTitleTop}}px; color: {{c.textPrimary}};">WiFi随心享</text>
+    </view>
+
+    <view class="content-wrapper enter-fade" style="padding-top: {{navBarHeight}}px;">
+        <view class="constellation">
+            <view class="cl cl-1" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-2" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-3" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-4" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-5" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-6" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-7" style="background: {{c.signalColor}};"></view>
+            <view class="cs cs-a" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-b" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-c" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-d" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-e" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-f" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-g" style="background: {{c.textPrimary}};"></view>
         </view>
+
+        <view class="ssid-pill" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
+            <text class="ssid-text" style="color: {{c.textPrimary}};">{{ssid}}</text>
+        </view>
+
+        <button bindtap="connectWifi" class="connect-btn {{isConnecting ? 'connecting' : ''}}" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}}; color: {{c.textPrimary}};">
+            <text wx:if="{{!isConnecting}}">{{buttonText}}</text>
+            <text wx:else class="loading-dots">
+                <text class="loading-dot">.</text>
+                <text class="loading-dot">.</text>
+                <text class="loading-dot">.</text>
+            </text>
+        </button>
     </view>
 </view>

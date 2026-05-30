@@ -1,74 +1,53 @@
-// pages/about/about.js
+const { colors } = require('../../utils/theme');
+
 Page({
     data: {
-        colors: [
-            '#FF6347', '#4682B4', '#FFD700', '#32CD32', '#BA55D3', 
-            '#FF4500', '#1E90FF', '#FF69B4', '#00CED1', '#9932CC', 
-            '#008080', '#DC143C', '#8B008B', '#BDB76B', '#FF8C00'
-        ],
-        lineColors: [],
-        currentDate: '', 
+        currentDate: '',
         currentTime: '',
         navBarHeight: 0,
         navBarTitleTop: 0,
+        c: colors,
     },
 
     onLoad: function() {
-        // 关键修改：使用新的API获取系统信息
         const sysInfo = wx.getSystemInfoSync();
         const menuButton = wx.getMenuButtonBoundingClientRect();
-        const navBarHeight = menuButton.top + menuButton.height + (menuButton.top - sysInfo.statusBarHeight);
-        const navBarTitleTop = sysInfo.statusBarHeight + (menuButton.top - sysInfo.statusBarHeight);
-        
         this.setData({
-            navBarHeight: navBarHeight,
-            navBarTitleTop: navBarTitleTop
+            navBarHeight: menuButton.top + menuButton.height + (menuButton.top - sysInfo.statusBarHeight),
+            navBarTitleTop: sysInfo.statusBarHeight + (menuButton.top - sysInfo.statusBarHeight),
         });
-
         this.updateTime();
-        this.intervalId = setInterval(this.updateTime, 1000); 
+        this.intervalId = setInterval(this.updateTime, 1000);
     },
 
     onShow: function() {
-        this.initializeRandomColors(); 
-    },
-    
-    onHide: function() {
-    },
-
-    initializeRandomColors: function() {
-        const gradientColors = [];
-        for (let i = 0; i < 8; i++) {
-            const randomIndex = Math.floor(Math.random() * this.data.colors.length);
-            gradientColors.push(this.data.colors[randomIndex]);
+        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+            this.getTabBar().setData({ selected: 1 });
         }
-        
-        this.setData({
-            lineColors: gradientColors,
-        });
     },
 
     updateTime: function() {
-        const date = new Date();
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        const hours = String(date.getHours()).padStart(2, '0');
-        const minutes = String(date.getMinutes()).padStart(2, '0');
-        const seconds = String(date.getSeconds()).padStart(2, '0');
-        
-        const dateString = `${year}-${month}-${day}` + '\u00A0';
-        const timeString = `${hours}:${minutes}:${seconds}` + '\u00A0';
-
+        const d = new Date();
         this.setData({
-            currentDate: dateString,
-            currentTime: timeString
+            currentDate: `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` + ' ',
+            currentTime: `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}` + ' ',
         });
     },
 
     onUnload: function() {
-      if (this.intervalId) {
-        clearInterval(this.intervalId);
-      }
+        if (this.intervalId) clearInterval(this.intervalId);
+    },
+
+    copyUrl: function() {
+        wx.setClipboardData({
+            data: 'wifi.cr315.com',
+            success: function() {
+                wx.showToast({
+                    title: '已复制',
+                    icon: 'success',
+                    duration: 1500
+                });
+            }
+        });
     },
 });

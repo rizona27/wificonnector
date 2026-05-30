@@ -1,25 +1,58 @@
 <view class="page-container">
-    <image src="/images/bg.jpg" mode="aspectFill" class="background-image"></image>
+    <view class="bg-lines">
+        <view class="line l1"></view>
+        <view class="line l2"></view>
+        <view class="line l3"></view>
+        <view class="line l4"></view>
+        <view class="line l5"></view>
+    </view>
 
     <view class="custom-nav-bar" style="height: {{navBarHeight}}px;">
-        <text class="nav-bar-title" style="top: {{navBarTitleTop}}px;">Wifi随心享</text>
+        <text class="nav-bar-title" style="top: {{navBarTitleTop}}px; color: {{c.textPrimary}};">WiFi随心享</text>
     </view>
-    
-    <view class="content-wrapper">
-       <view class="text-container moving-gradient" style="background-image: linear-gradient(to bottom right, {{lineColors[0]}}, {{lineColors[1]}}, {{lineColors[2]}}, {{lineColors[3]}}, {{lineColors[4]}}, {{lineColors[5]}}, {{lineColors[6]}}, {{lineColors[7]}}); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
-        <text class="text-line">微信扫一扫连Wifi的工具</text>
-        <text class="text-line">希望方便到更多的朋友们；</text>
-        <text class="text-line">感谢生命中所有的遇见。</text>
-        <text class="text-line">--By: rizona.cn@gmail.com</text>
-        <text class="text-line">Happiness around the corner...</text>
-    </view>
-    <view class="image-container">
-        <image src="/images/c.gif" class="logo-image"></image>
-        <image src="/images/r.gif" class="logo-image"></image>
-    </view>
-    <view class="time-container">
-        <text class="time-text time-text-effect">{{currentDate}}</text>
-        <text class="time-text time-text-effect">{{currentTime}}</text>
-    </view>
+
+    <view class="content-wrapper enter-fade">
+        <view class="about-card" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
+            <text class="card-verse" style="color: {{c.textPrimary}};">愿这份便捷</text>
+            <text class="card-verse" style="color: {{c.textPrimary}};">温暖每一个遇见</text>
+
+            <view class="card-divider">
+                <view class="divider-line" style="background: {{c.cardBorder}};"></view>
+                <text class="divider-dot" style="color: {{c.textMuted}};">·</text>
+                <view class="divider-line" style="background: {{c.cardBorder}};"></view>
+            </view>
+
+            <view class="constellation">
+                <view class="cl cl-1" style="background: {{c.signalColor}};"></view>
+                <view class="cl cl-2" style="background: {{c.signalColor}};"></view>
+                <view class="cl cl-3" style="background: {{c.signalColor}};"></view>
+                <view class="cl cl-4" style="background: {{c.signalColor}};"></view>
+                <view class="cl cl-5" style="background: {{c.signalColor}};"></view>
+                <view class="cl cl-6" style="background: {{c.signalColor}};"></view>
+                <view class="cl cl-7" style="background: {{c.signalColor}};"></view>
+                <view class="cs cs-a" style="background: {{c.textPrimary}};"></view>
+                <view class="cs cs-b" style="background: {{c.textPrimary}};"></view>
+                <view class="cs cs-c" style="background: {{c.textPrimary}};"></view>
+                <view class="cs cs-d" style="background: {{c.textPrimary}};"></view>
+                <view class="cs cs-e" style="background: {{c.textPrimary}};"></view>
+                <view class="cs cs-f" style="background: {{c.textPrimary}};"></view>
+                <view class="cs cs-g" style="background: {{c.textPrimary}};"></view>
+                <view class="cs cs-h" style="background: {{c.textPrimary}};"></view>
+            </view>
+
+            <text class="card-sub" style="color: {{c.textMuted}};">Happiness around the corner...</text>
+
+            <view class="url-row" bindtap="copyUrl">
+                <text class="url-label" style="color: {{c.textMuted}};">生成专属码</text>
+                <view class="url-pill" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
+                    <text class="url-text">wifi.cr315.com</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="time-row">
+            <text class="time-text">{{currentDate}}</text>
+            <text class="time-text time-sub">{{currentTime}}</text>
+        </view>
     </view>
 </view>

@@ -1,44 +1,70 @@
 /* pages/success/success.wxss */
+
 .page-container {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  /* 关键修改：添加背景图片样式 */
-  .background-image {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-  }
-  
-  .success-content {
+    top: 0; left: 0; right: 0; bottom: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-size: 16px;
-    font-weight: bold;
-  }
-  
-  /* 新增：自定义成功图标样式 */
-  .success-icon {
-    width: 60px; /* 调整图片宽度 */
-    height: auto; /* 高度自适应 */
-  }
-  
-  .success-content text {
-    margin-top: 20px; /* 调整文字与图标的间距 */
-  }
+    background: #f4f2ef;
+}
+
+/* Entrance animation */
+.enter-fade {
+    animation: pageEnter 0.5s ease-out both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(24rpx);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 88rpx 80rpx;
+    border-radius: 32rpx;
+    backdrop-filter: blur(20rpx);
+    -webkit-backdrop-filter: blur(20rpx);
+    border: 1px solid;
+    box-shadow: 0 2rpx 24rpx rgba(0, 0, 0, 0.03);
+}
+
+.check-ring {
+    width: 104rpx;
+    height: 104rpx;
+    border-radius: 50%;
+    border: 2rpx solid rgba(120, 145, 120, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 48rpx;
+}
+
+.check {
+    color: rgba(110, 140, 110, 0.55);
+    font-size: 44rpx;
+    font-weight: 300;
+}
+
+.title {
+    font-size: 32rpx;
+    font-weight: 400;
+    letter-spacing: 6rpx;
+    margin-bottom: 24rpx;
+}
+
+.ssid {
+    font-size: 26rpx;
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 2rpx;
+}

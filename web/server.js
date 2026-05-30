@@ -37,16 +37,13 @@ async function getAccessToken() {
 
 app.post('/api/generate-qrcode', async (req, res) => {
   try {
-    const { ssid, password, bssid } = req.body;
+    const { ssid, password } = req.body;
 
     if (!ssid || !password) {
       return res.status(400).json({ error: 'SSID 和密码不能为空' });
     }
 
-    let pagePath = `pages/connect/connect?ssid=${encodeURIComponent(ssid)}&password=${encodeURIComponent(password)}`;
-    if (bssid) {
-      pagePath += `&bssid=${encodeURIComponent(bssid)}`;
-    }
+    const pagePath = `pages/connect/connect?ssid=${encodeURIComponent(ssid)}&password=${encodeURIComponent(password)}`;
 
     if (Buffer.byteLength(pagePath) > 128) {
       return res.status(400).json({ error: 'WiFi 名称或密码过长，超出小程序码 path 限制 (128 字节)' });

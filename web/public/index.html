@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WiFi 小程序码生成工具</title>
+<title>WiFi随心享</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -126,7 +126,6 @@
   }
 
   .result {
-    margin-top: 28px;
     text-align: center;
   }
 
@@ -134,15 +133,9 @@
     max-width: 260px;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    display: none;
-  }
-
-  .qrcode-img.visible {
-    display: inline;
   }
 
   .download-btn {
-    display: none;
     margin-top: 16px;
     padding: 10px 28px;
     border-radius: 8px;
@@ -158,8 +151,27 @@
     background: rgba(255, 255, 255, 0.2);
   }
 
-  .download-btn.visible {
-    display: inline-block;
+  .back-btn {
+    width: 100%;
+    height: 50px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #4a90d9, #357abd);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-top: 24px;
+  }
+
+  .back-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(74, 144, 217, 0.35);
+  }
+
+  .back-btn:active {
+    transform: translateY(0);
   }
 
   .error-msg {
@@ -197,11 +209,6 @@
     to { transform: rotate(360deg); }
   }
 
-  .preview-text {
-    margin-top: 12px;
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 13px;
-  }
 </style>
 </head>
 <body>
@@ -209,38 +216,34 @@
 <div class="container">
   <div class="card">
     <div class="header">
-      <h1>WiFi 小程序码生成</h1>
-      <p>填入 WiFi 信息，生成小程序码，扫码即可连接</p>
+      <h1>WiFi随心享</h1>
     </div>
 
-    <div class="form-group">
-      <label>WiFi 名称 (SSID) *</label>
-      <input id="ssid" type="text" placeholder="请输入 WiFi 名称" maxlength="50" autocomplete="off">
+    <div id="formContainer">
+      <div class="form-group">
+        <label>WiFi 名称 (SSID) *</label>
+        <input id="ssid" type="text" placeholder="请输入 WiFi 名称" maxlength="50" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label>WiFi 密码 *</label>
+        <input id="password" type="text" placeholder="请输入 WiFi 密码" maxlength="50" autocomplete="off">
+      </div>
+
+      <div class="byte-counter" id="byteCounter">path 字节数：27</div>
+
+      <button class="btn" id="generateBtn" onclick="generate()">生成小程序码</button>
+      <div class="spinner" id="spinner"></div>
+      <div class="error-msg" id="errorMsg"></div>
     </div>
 
-    <div class="form-group">
-      <label>WiFi 密码 *</label>
-      <input id="password" type="text" placeholder="请输入 WiFi 密码" maxlength="50" autocomplete="off">
+    <div id="resultView" style="display:none;">
+      <div class="result">
+        <img class="qrcode-img visible" id="qrcodeImg" alt="小程序码">
+        <button class="download-btn visible" id="downloadBtn" onclick="download()">下载图片</button>
+      </div>
+      <button class="back-btn" onclick="goBack()">返回</button>
     </div>
-
-    <div class="form-group">
-      <label>设备 MAC (BSSID，选填)</label>
-      <input id="bssid" type="text" placeholder="如：00:11:22:33:44:55" maxlength="20" autocomplete="off">
-    </div>
-
-    <div class="byte-counter" id="byteCounter">path 字节数：27</div>
-
-    <button class="btn" id="generateBtn" onclick="generate()">生成小程序码</button>
-
-    <div class="spinner" id="spinner"></div>
-
-    <div class="result">
-      <img class="qrcode-img" id="qrcodeImg" alt="小程序码">
-      <button class="download-btn" id="downloadBtn" onclick="download()">下载图片</button>
-      <p class="preview-text">用微信扫描小程序码即可连接 WiFi</p>
-    </div>
-
-    <div class="error-msg" id="errorMsg"></div>
   </div>
 </div>
 
@@ -248,19 +251,19 @@
 const BASE_PATH = 'pages/connect/connect';
 const $ssid = document.getElementById('ssid');
 const $password = document.getElementById('password');
-const $bssid = document.getElementById('bssid');
 const $counter = document.getElementById('byteCounter');
 const $btn = document.getElementById('generateBtn');
 const $spinner = document.getElementById('spinner');
 const $img = document.getElementById('qrcodeImg');
 const $download = document.getElementById('downloadBtn');
 const $error = document.getElementById('errorMsg');
+const $formContainer = document.getElementById('formContainer');
+const $resultView = document.getElementById('resultView');
 
 let qrcodeUrl = null;
 
 function calcPathBytes() {
-  let p = `${BASE_PATH}?ssid=${encodeURIComponent($ssid.value)}&password=${encodeURIComponent($password.value)}`;
-  if ($bssid.value) p += `&bssid=${encodeURIComponent($bssid.value)}`;
+  const p = `${BASE_PATH}?ssid=${encodeURIComponent($ssid.value)}&password=${encodeURIComponent($password.value)}`;
   return new TextEncoder().encode(p).length;
 }
 
@@ -270,13 +273,12 @@ function updateCounter() {
   $counter.classList.toggle('warn', bytes > 128);
 }
 
-[$ssid, $password, $bssid].forEach(el => el.addEventListener('input', updateCounter));
+[$ssid, $password].forEach(el => el.addEventListener('input', updateCounter));
 updateCounter();
 
 async function generate() {
   const ssid = $ssid.value.trim();
   const password = $password.value.trim();
-  const bssid = $bssid.value.trim();
 
   if (!ssid || !password) {
     showError('请填写 WiFi 名称和密码');
@@ -289,8 +291,6 @@ async function generate() {
   }
 
   $error.classList.remove('visible');
-  $img.classList.remove('visible');
-  $download.classList.remove('visible');
   $spinner.classList.add('visible');
   $btn.disabled = true;
   qrcodeUrl = null;
@@ -299,7 +299,7 @@ async function generate() {
     const res = await fetch('/api/generate-qrcode', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ssid, password, bssid: bssid || undefined }),
+      body: JSON.stringify({ ssid, password }),
     });
 
     if (!res.ok) {
@@ -311,8 +311,8 @@ async function generate() {
     if (qrcodeUrl) URL.revokeObjectURL(qrcodeUrl);
     qrcodeUrl = URL.createObjectURL(blob);
     $img.src = qrcodeUrl;
-    $img.classList.add('visible');
-    $download.classList.add('visible');
+    $formContainer.style.display = 'none';
+    $resultView.style.display = 'block';
   } catch (err) {
     showError(err.message);
   } finally {
@@ -321,12 +321,22 @@ async function generate() {
   }
 }
 
+function goBack() {
+  if (qrcodeUrl) {
+    URL.revokeObjectURL(qrcodeUrl);
+    qrcodeUrl = null;
+  }
+  $img.src = '';
+  $resultView.style.display = 'none';
+  $formContainer.style.display = 'block';
+}
+
 function download() {
   if (!qrcodeUrl) return;
-  const ssid = $ssid.value.trim() || 'wifi';
+  const ssid = $ssid.value.trim() || 'WiFi';
   const a = document.createElement('a');
   a.href = qrcodeUrl;
-  a.download = `${ssid}_小程序码.jpg`;
+  a.download = `${ssid}_Wifi连接码.jpg`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

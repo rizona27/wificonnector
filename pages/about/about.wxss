@@ -138,26 +138,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0 72rpx;
+    padding: 100rpx 72rpx 80rpx;
     box-sizing: border-box;
 }
 
-.about-card {
-    width: 100%;
-    max-width: 600rpx;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 88rpx 56rpx 72rpx;
-    border-radius: 32rpx;
-    backdrop-filter: blur(20rpx);
-    -webkit-backdrop-filter: blur(20rpx);
-    border: 1px solid;
-    box-shadow: 0 2rpx 24rpx rgba(0, 0, 0, 0.03);
-}
-
 .card-verse {
-    font-size: 32rpx;
+    font-size: 34rpx;
     font-weight: 300;
     font-style: italic;
     line-height: 2.2;
@@ -167,9 +153,9 @@
 .card-divider {
     display: flex;
     align-items: center;
-    width: 100%;
+    width: 480rpx;
     gap: 24rpx;
-    margin: 64rpx 0 48rpx;
+    margin: 56rpx 0 40rpx;
 }
 
 .divider-line {
@@ -233,7 +219,7 @@
     font-size: 22rpx;
     font-style: italic;
     letter-spacing: 2rpx;
-    margin-bottom: 56rpx;
+    margin-bottom: 48rpx;
 }
 
 .url-row {
@@ -241,7 +227,7 @@
     flex-direction: column;
     align-items: center;
     gap: 20rpx;
-    width: 100%;
+    width: 480rpx;
 }
 
 .url-label {
@@ -294,3 +280,4 @@
     50% { opacity: 0.08; }
     100% { opacity: 0.4; }
 }
+

@@ -43,9 +43,9 @@ Page({
             data: 'wifi.cr315.com',
             success: function() {
                 wx.showToast({
-                    title: '已复制',
-                    icon: 'success',
-                    duration: 1500
+                    title: '已复制，前往浏览器打开',
+                    icon: 'none',
+                    duration: 2000
                 });
             }
         });

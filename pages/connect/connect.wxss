@@ -198,6 +198,7 @@
     align-items: center;
     justify-content: center;
     min-width: 400rpx;
+    max-width: 560rpx;
     height: 92rpx;
     padding: 0 48rpx;
     border-radius: 46rpx;
@@ -215,7 +216,7 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    max-width: 340rpx;
+    max-width: 480rpx;
 }
 
 /* Connect button — matches SSID pill */
@@ -265,3 +266,4 @@
     50% { opacity: 0.7; }
     100% { opacity: 0; }
 }
+

@@ -30,7 +30,7 @@
         </view>
 
         <view class="ssid-pill" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
-            <text class="ssid-text" style="color: {{c.textPrimary}};">{{ssid}}</text>
+            <text class="ssid-text" style="color: {{c.textPrimary}};">{{displaySsid}}</text>
         </view>
 
         <button bindtap="connectWifi" class="connect-btn {{isConnecting ? 'connecting' : ''}}" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}}; color: {{c.textPrimary}};">
@@ -42,4 +42,5 @@
             </text>
         </button>
     </view>
+
 </view>

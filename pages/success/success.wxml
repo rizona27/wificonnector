@@ -1,9 +1,24 @@
 <view class="page-container">
-    <view class="success-card enter-fade" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
+    <view class="bg-lines">
+        <view class="line l1"></view>
+        <view class="line l2"></view>
+        <view class="line l3"></view>
+        <view class="line l4"></view>
+        <view class="line l5"></view>
+    </view>
+
+    <view class="content-wrapper enter-fade">
         <view class="check-ring">
             <text class="check">✓</text>
         </view>
+
+        <view class="success-divider">
+            <view class="divider-line" style="background: {{c.cardBorder}};"></view>
+            <text class="divider-dot" style="color: {{c.textMuted}};">·</text>
+            <view class="divider-line" style="background: {{c.cardBorder}};"></view>
+        </view>
+
         <text class="title" style="color: {{c.textPrimary}};">连接成功</text>
-        <text class="ssid" style="color: {{c.textSecondary}};">{{ssid}}</text>
+        <text class="ssid" style="color: {{c.textSecondary}};">SSID:{{ssid}}</text>
     </view>
 </view>

@@ -1,0 +1,25 @@
+<view class="page-container">
+    <view class="bg-lines">
+        <view class="line l1"></view>
+        <view class="line l2"></view>
+        <view class="line l3"></view>
+        <view class="line l4"></view>
+        <view class="line l5"></view>
+    </view>
+
+    <view class="content-wrapper enter-fade">
+        <view class="fail-ring">
+            <text class="fail-mark">✕</text>
+        </view>
+
+        <view class="fail-divider">
+            <view class="divider-line" style="background: {{c.cardBorder}};"></view>
+            <text class="divider-dot" style="color: {{c.textMuted}};">·</text>
+            <view class="divider-line" style="background: {{c.cardBorder}};"></view>
+        </view>
+
+        <text class="title" style="color: {{c.textPrimary}};">连接失败</text>
+        <text class="reason" style="color: {{c.textSecondary}};">{{reason}}</text>
+        <text class="ssid" style="color: {{c.textMuted}};">SSID:{{ssid}}</text>
+    </view>
+</view>

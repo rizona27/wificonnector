@@ -2,6 +2,7 @@
     "pages": [
       "pages/connect/connect",
       "pages/success/success",
+      "pages/fail/fail",
       "pages/about/about"
     ],
     "window": {

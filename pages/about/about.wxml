@@ -12,41 +12,39 @@
     </view>
 
     <view class="content-wrapper enter-fade">
-        <view class="about-card" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
-            <text class="card-verse" style="color: {{c.textPrimary}};">愿这份便捷</text>
-            <text class="card-verse" style="color: {{c.textPrimary}};">温暖每一个遇见</text>
+        <text class="card-verse" style="color: {{c.textPrimary}};">愿这份便捷</text>
+        <text class="card-verse" style="color: {{c.textPrimary}};">温暖每一个遇见</text>
 
-            <view class="card-divider">
-                <view class="divider-line" style="background: {{c.cardBorder}};"></view>
-                <text class="divider-dot" style="color: {{c.textMuted}};">·</text>
-                <view class="divider-line" style="background: {{c.cardBorder}};"></view>
-            </view>
+        <view class="card-divider">
+            <view class="divider-line" style="background: {{c.cardBorder}};"></view>
+            <text class="divider-dot" style="color: {{c.textMuted}};">·</text>
+            <view class="divider-line" style="background: {{c.cardBorder}};"></view>
+        </view>
 
-            <view class="constellation">
-                <view class="cl cl-1" style="background: {{c.signalColor}};"></view>
-                <view class="cl cl-2" style="background: {{c.signalColor}};"></view>
-                <view class="cl cl-3" style="background: {{c.signalColor}};"></view>
-                <view class="cl cl-4" style="background: {{c.signalColor}};"></view>
-                <view class="cl cl-5" style="background: {{c.signalColor}};"></view>
-                <view class="cl cl-6" style="background: {{c.signalColor}};"></view>
-                <view class="cl cl-7" style="background: {{c.signalColor}};"></view>
-                <view class="cs cs-a" style="background: {{c.textPrimary}};"></view>
-                <view class="cs cs-b" style="background: {{c.textPrimary}};"></view>
-                <view class="cs cs-c" style="background: {{c.textPrimary}};"></view>
-                <view class="cs cs-d" style="background: {{c.textPrimary}};"></view>
-                <view class="cs cs-e" style="background: {{c.textPrimary}};"></view>
-                <view class="cs cs-f" style="background: {{c.textPrimary}};"></view>
-                <view class="cs cs-g" style="background: {{c.textPrimary}};"></view>
-                <view class="cs cs-h" style="background: {{c.textPrimary}};"></view>
-            </view>
+        <view class="constellation">
+            <view class="cl cl-1" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-2" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-3" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-4" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-5" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-6" style="background: {{c.signalColor}};"></view>
+            <view class="cl cl-7" style="background: {{c.signalColor}};"></view>
+            <view class="cs cs-a" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-b" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-c" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-d" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-e" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-f" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-g" style="background: {{c.textPrimary}};"></view>
+            <view class="cs cs-h" style="background: {{c.textPrimary}};"></view>
+        </view>
 
-            <text class="card-sub" style="color: {{c.textMuted}};">Happiness around the corner...</text>
+        <text class="card-sub" style="color: {{c.textMuted}};">Happiness around the corner...</text>
 
-            <view class="url-row" bindtap="copyUrl">
-                <text class="url-label" style="color: {{c.textMuted}};">生成专属码</text>
-                <view class="url-pill" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
-                    <text class="url-text">wifi.cr315.com</text>
-                </view>
+        <view class="url-row" bindtap="copyUrl">
+            <text class="url-label" style="color: {{c.textMuted}};">生成专属码</text>
+            <view class="url-pill" style="background: {{c.cardBg}}; border-color: {{c.cardBorder}};">
+                <text class="url-text">wifi.cr315.com</text>
             </view>
         </view>
 
@@ -55,4 +53,5 @@
             <text class="time-text time-sub">{{currentTime}}</text>
         </view>
     </view>
+
 </view>

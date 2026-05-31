@@ -151,6 +151,18 @@
     background: rgba(255, 255, 255, 0.2);
   }
 
+  .save-hint {
+    display: none;
+    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .save-hint.visible {
+    display: block;
+  }
+
   .back-btn {
     width: 100%;
     height: 50px;
@@ -240,6 +252,7 @@
     <div id="resultView" style="display:none;">
       <div class="result">
         <img class="qrcode-img visible" id="qrcodeImg" alt="小程序码">
+        <p class="save-hint" id="saveHint">长按图片即可保存到相册</p>
         <button class="download-btn visible" id="downloadBtn" onclick="download()">下载图片</button>
       </div>
       <button class="back-btn" onclick="goBack()">返回</button>
@@ -259,8 +272,17 @@ const $download = document.getElementById('downloadBtn');
 const $error = document.getElementById('errorMsg');
 const $formContainer = document.getElementById('formContainer');
 const $resultView = document.getElementById('resultView');
+const $saveHint = document.getElementById('saveHint');
+
+const isWeChat = /micromessenger/i.test(navigator.userAgent);
 
 let qrcodeUrl = null;
+
+// WeChat browser: show long-press hint, hide download button
+if (isWeChat) {
+    $saveHint.classList.add('visible');
+    $download.style.display = 'none';
+}
 
 function calcPathBytes() {
   const p = `${BASE_PATH}?ssid=${encodeURIComponent($ssid.value)}&password=${encodeURIComponent($password.value)}`;
